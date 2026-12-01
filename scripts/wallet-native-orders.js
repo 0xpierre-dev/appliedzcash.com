@@ -18,6 +18,15 @@ const status = $("demo-status");
 const randomHex = (bytes) =>
   Array.from(crypto.getRandomValues(new Uint8Array(bytes)), (b) => b.toString(16).padStart(2, "0")).join("");
 
+// A whole number from 0 to 4294967295 (u32). Other input is an error, not a wrapped number.
+const u32 = (text, name) => {
+  const value = Number(text.trim());
+  if (!/^\d+$/.test(text.trim()) || value > 0xffffffff) {
+    throw new Error(`${name} must be a whole number from 0 to 4294967295.`);
+  }
+  return value;
+};
+
 let nonce = randomHex(4);
 
 try {
@@ -26,9 +35,9 @@ try {
     try {
       const order = demo.order(
         keyInput.value,
-        Number(participantInput.value) >>> 0,
+        u32(participantInput.value, "The participant number"),
         nonce,
-        Number(expiryInput.value) >>> 0,
+        u32(expiryInput.value, "The expiry height"),
         commandsInput.value,
       );
       showValues(values, [
