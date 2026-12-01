@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zcash Shielded Assets: new assets on Zcash | Applied Zcash</title>
+    <meta name="description" content="Make a new asset on Zcash. Issuance and burns are public. Transfers are shielded. The design is in three draft ZIPs. No network upgrade is scheduled for it." />
+    <link rel="canonical" href="https://appliedzcash.com/wishlist/shielded-assets/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Applied Zcash" />
+    <meta property="og:title" content="Zcash Shielded Assets: new assets on Zcash" />
+    <meta property="og:description" content="Make a new asset on Zcash. Issuance and burns are public. Transfers are shielded. The design is in three draft ZIPs. No network upgrade is scheduled for it." />
+    <meta property="og:url" content="https://appliedzcash.com/wishlist/shielded-assets/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://appliedzcash.com/images/og/shielded-assets.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zcash Shielded Assets: new assets on Zcash. Applied Zcash." />
+    <meta name="twitter:image:alt" content="Zcash Shielded Assets: new assets on Zcash. Applied Zcash." />
+    <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="../../images/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Zcash Shielded Assets", "description": "Make a new asset on Zcash. Issuance and burns are public. Transfers are shielded. The design is in three draft ZIPs. No network upgrade is scheduled for it.", "url": "https://appliedzcash.com/wishlist/shielded-assets/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/shielded-assets.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <link rel="preload" href="../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../styles/main.css" />
+    <script type="module" src="../../scripts/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Go to the content</a>
+    <header>
+      <a class="site-name" href="../../"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75" /><circle cx="15.25" cy="15.25" r="2.75" /></svg>Applied Zcash</a>
+      <nav><a href="../../#basics">Basics</a> <a href="../../#patterns">Patterns</a> <a href="../../#wishlist">Wishlist</a> <a class="signal" href="https://signal.group/#CjQKIGlpdEugkIjUIm3WGa_6V2Xhi6zEvJGB9UADaU3zNKGCEhCSrRufVMaAncHsqeeBZj_U">Signal</a> <a href="https://github.com/appliedzcash/appliedzcash.com">GitHub</a></nav>
+    </header>
+    <main id="main">
+      <p class="kicker">Wishlist</p>
+      <h1>Zcash Shielded Assets</h1>
+      <p class="lede">
+        An issuer makes a new asset on Zcash. Issuance and burns are public. Transfers of the asset are shielded, as
+        for ZEC.
+      </p>
+      <p>
+        Zcash Shielded Assets (ZSAs) are not on Mainnet or on Testnet. No network upgrade is scheduled for them.
+      </p>
+      <p>
+        The OrchardZSA protocol is in two draft ZIPs: <a href="https://zips.z.cash/zip-0227">ZIP 227</a> (issuance)
+        and <a href="https://zips.z.cash/zip-0226">ZIP 226</a> (transfer and burn). Asset swaps are in a third draft,
+        <a href="https://zips.z.cash/zip-0228">ZIP 228</a>. The owners of ZIP 226 and ZIP 227 are Pablo Kogan, Vivek
+        Arte, Daira-Emma Hopwood and Jack Grigg. ZIP 228 has the same owners and three more: Antoine Rondelet, Alexey
+        Koren and Constance Beguier. QEDIT writes the ZSA code.
+      </p>
+
+      <h2 id="necessary-changes">Necessary changes</h2>
+      <dl class="terms">
+        <dt>Improves</dt>
+        <dd>The task "Make a new token" on <a href="../../basics/smart-contracts/#new-software">Smart contracts on Zcash</a>. The site has no pattern for this task today.</dd>
+        <dt>Wallets</dt>
+        <dd>New functions: hold, send and burn notes of each asset. An issuer also needs issuance keys and a function to issue.</dd>
+        <dt>ZIP</dt>
+        <dd>ZIP 227, ZIP 226 and ZIP 228. Some parts must be specified again. See <a href="#spec-parts">Parts of a spec</a>.</dd>
+        <dt>Consensus</dt>
+        <dd>A network upgrade: a new transaction format, a new Action circuit, a global issuance state and new rules for nodes.</dd>
+        <dt>Status</dt>
+        <dd>
+          Drafts. No network upgrade is scheduled for ZSAs (ZIP 226, Deployment). QEDIT runs a separate ZSA test
+          network. See <a href="#test-network">Test network</a>.
+        </dd>
+      </dl>
+
+      <h2 id="problem">Problem</h2>
+      <p>
+        Today each shielded note has a value in ZEC only. The Zcash protocols of today have no other assets (ZIP 226).
+      </p>
+      <p>
+        An app that needs a token keeps a ledger of the token itself. Nodes check ZEC values only. Thus, holders must
+        trust the operator of the app for the supply and the balances.
+      </p>
+
+      <h2 id="mechanism">Mechanism</h2>
+      <h3 id="asset-id">Asset ID</h3>
+      <p>
+        The issuer has issuance keys, apart from the spending keys. A wallet calculates the secret key
+        <code>isk</code> from the seed with ZIP 32, at the path <code>m_Issuance / 227′ / coin_type′ / 0′</code>. The
+        public key <code>ik</code> is a BIP 340 key on secp256k1.
+      </p>
+      <pre><code>issuer        = 0x00 ‖ ik
+assetDescHash = BLAKE2b-256("ZSA-AssetDescCRH", asset_desc)
+AssetId       = (issuer, assetDescHash)
+AssetUuid     = BLAKE2b-512("ZSA-Asset-Digest", 0x00 ‖ issuer ‖ assetDescHash)
+AssetBase     = GroupHash_P("z.cash:OrchardZSA", AssetUuid)
+
+ik          the issuance validating key, 32 bytes (BIP 340)
+asset_desc  the asset description: bytes that the issuer chooses, UTF-8 recommended
+AssetBase   a point on the Pallas curve, in each note of the asset</code></pre>
+      <p>
+        Thus, the asset ID is bound to the description and to the key <code>ik</code>. Two issuers cannot make the same asset ID.
+        Wallets must not show <code>asset_desc</code> alone as the name of the asset (ZIP 227). For example, a wallet
+        can keep its own list of names for asset IDs.
+      </p>
+
+      <h3 id="issuance">Issuance</h3>
+      <p>
+        A transaction can contain an issuance bundle. The bundle contains the issuer, a list of issuance actions and
+        the signature <code>issueAuthSig</code>. The issuer signs the SIGHASH of the transaction with <code>isk</code>.
+      </p>
+      <p>
+        Each issuance action contains <code>assetDescHash</code>, a list of issue notes and the flag
+        <code>finalize</code>. The issue notes are in plaintext: the recipient address, the value and the asset are
+        public. Nodes add the note commitment of each issue note to the note commitment tree. Thus, the supply is
+        public. Outsiders cannot link a later spend of an issued note to its issuance.
+      </p>
+      <pre><code>issued_assets(AssetBase) = (balance, final, note_ref)
+
+balance   the units issued, less the units burnt
+final     true after an issuance action with finalize = 1
+note_ref  the reference note of the asset</code></pre>
+      <p>
+        Nodes keep this map. After <code>finalize = 1</code>, nodes reject each new issuance of the asset. The supply
+        of one asset is 2⁶⁴ − 1 units at most (<code>MAX_ISSUE</code>).
+      </p>
+      <p>
+        In the first issuance of an asset, the first issue note is a reference note. Its value is 0. Its recipient is address 0 of the
+        all-zero Orchard spending key. A transaction with an issuance bundle must also contain an OrchardZSA action
+        group. Each issue note has <code>ρ = DeriveIssuedRho(nf, i_action, i_note)</code>. There,
+        <code>nf</code> is the first nullifier of that group.
+      </p>
+      <p>
+        The issuance keys have no rotation (ZIP 227). After a leak of <code>isk</code>, the issuer finalizes each asset
+        of these keys. Then the issuer makes new assets with new issuance keys.
+      </p>
+
+      <h3 id="transfer">Transfer</h3>
+      <p>
+        An OrchardZSA note is an Orchard note with one more field, <code>AssetBase</code>. In the value commitment of
+        each action, the base point is <code>AssetBase</code>. For ZEC notes, the base point stays the ZEC value base.
+      </p>
+      <p>
+        Nodes check the balance with the binding signature, as for Orchard. The check is for each asset separately.
+        Outsiders cannot see which assets are in a transaction, or how many. In OrchardZSA, outsiders cannot tell the
+        note commitments of ZEC notes from those of other assets (ZIP 226).
+      </p>
+      <p>
+        A wallet can need more outputs of an asset than inputs. For each extra action, the wallet uses a split input. A
+        split input is a note of the same asset in the note commitment tree. The note can belong to a different owner,
+        or be spent already. The wallet proves that the note is in the note commitment tree. Thus, the
+        <code>AssetBase</code> of the output is the <code>AssetBase</code> of a real note. In a split action, the value
+        of the input is 0. Its nullifier is random. Thus, the split action does not spend the note. Fees are in ZEC
+        (ZIP 227).
+      </p>
+
+      <h3 id="burn">Burn</h3>
+      <p>
+        A transaction can contain a burn set, <code>assetBurn</code>. Each entry is an <code>AssetBase</code> and an amount, in
+        plaintext. Nodes decrease the balance of the asset in <code>issued_assets</code> by the amount. The burn set
+        cannot contain ZEC. A bridge burns an asset to move it to a different chain (ZIP 227).
+      </p>
+
+      <h3 id="swap">Swap</h3>
+      <p>
+        Two traders send swap orders to each other, off the chain. Each order has an action group with its own anchor.
+        A matcher puts two or more matching orders in one transaction, a swap bundle. Thus, each trader keeps the funds until
+        the transaction is on the chain (ZIP 228).
+      </p>
+      <p>
+        Fees for the matcher and for the miners are in ZEC. ZIP 228 has no partial fills. Thus, a matcher combines
+        only orders with a perfect match.
+      </p>
+
+      <h3 id="test-network">Test network</h3>
+      <p>
+        A builder can try ZSAs today on the ZSA test network of QEDIT. This network is separate from the Zcash
+        Testnet. In its <a href="https://forum.zcashcommunity.com/t/feature-branch-testnet-and-compatible-developer-tooling/55156/4">update of 6 October 2026</a>,
+        QEDIT gives these settings for its tool <a href="https://github.com/QED-it/zcash_tx_tool">zcash_tx_tool</a>:
+      </p>
+      <pre><code>ZCASH_NODE_ADDRESS=rpc.test-zsa.org
+ZCASH_NODE_PORT=443
+ZCASH_NODE_PROTOCOL=https</code></pre>
+      <p>
+        The tool asks the node for a block template with <code>getblocktemplate</code>. It adds its transactions and
+        sends the block back with <code>submitblock</code>. The tool also shields the coinbase output of these blocks. Thus, a builder needs no faucet for the ZEC of the fees.
+      </p>
+      <p>
+        On 1 December 2026, the node was Zebra 5.2.0 with the ZSA changes, from before NU6.3. Thus, this network has no
+        Ironwood pool. QEDIT gives the tool the status Alpha.
+      </p>
+
+      <h2 id="comparison">Comparison</h2>
+      <div class="table-wrap">
+        <table class="cost-table compare-table">
+          <thead>
+            <tr><th scope="col">Design</th><th scope="col">Supply check</th><th scope="col">Issuance</th><th scope="col">Transfers</th><th scope="col">Wallet support</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">A ledger in the app</th><td>The operator of the app</td><td>The app writes the ledger</td><td>ZEC payments and the ledger of the app</td><td>Wallets of today</td></tr>
+            <tr><th scope="row">ZSAs</th><td>Nodes, with <code>issued_assets</code></td><td>Public, signed with <code>isk</code></td><td>Shielded notes of the asset</td><td>A new wallet function</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="spec-parts">Parts of a spec</h2>
+      <p>The ZIPs are drafts. These parts must be specified again before a network upgrade.</p>
+      <ul>
+        <li>
+          <strong>Transaction format.</strong> ZIP 226, ZIP 227 and ZIP 228 have links to the v6 format of
+          <a href="https://zips.z.cash/zip-0230">ZIP 230</a>. ZIP 230 is withdrawn. Version 6 is now the Ironwood
+          format of <a href="https://zips.z.cash/zip-0229">ZIP 229</a>, active since NU6.3. Thus, a new format must be
+          specified for the issuance bundle, the burn set and the action groups.
+        </li>
+        <li>
+          <strong>Pool.</strong> In ZIP 226, OrchardZSA notes are in the Orchard pool. Since NU6.3, nodes accept an
+          Orchard-pool output only to an address that the sender controls (ZIP 229). Thus, the pool of OrchardZSA
+          notes must be specified again.
+        </li>
+        <li>
+          <strong>Fees.</strong> For the fee of issuance actions and of a new asset, ZIP 227 has a link to
+          <a href="https://zips.z.cash/zip-0317">ZIP 317</a>. These fee parts were removed from ZIP 317 on 26 June 2026.
+          <a href="https://zips.z.cash/zip-2009">ZIP 2009</a> has no rule for ZSAs. Thus, the fee for issuance must be
+          specified again.
+        </li>
+        <li>
+          <strong>Network upgrade.</strong> In ZIP 226, the recommendation for all wallets is v6 transactions only, after NU7. NU7 was activated on
+          6 November 2026, with no ZSAs. Thus, the network upgrade of ZSAs must be named in this recommendation.
+        </li>
+        <li>
+          <strong>Swaps.</strong> Partial fills are an open question in ZIP 228. In ZIP 228, the link to the reference
+          implementation is "TBD".
+        </li>
+      </ul>
+
+      <aside class="ask">
+        <p><strong>Do you have a question about Zcash Shielded Assets?</strong> Other builders on Zcash are in the Signal group.</p>
+        <a class="button signal" href="https://signal.group/#CjQKIGlpdEugkIjUIm3WGa_6V2Xhi6zEvJGB9UADaU3zNKGCEhCSrRufVMaAncHsqeeBZj_U">Ask in the Signal group</a>
+      </aside>
+      <nav class="pager" aria-label="Pages">
+        <a class="prev" href="../signature-login/"><span>Previous</span>Signature login</a>
+      </nav>
+      <p class="edit"><a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/wishlist/shielded-assets/index.html">Change this page on GitHub</a></p>
+    </main>
+    <footer>
+      <p>
+        Applied Zcash is a community site. Anyone can propose a pattern. The
+        <a href="https://github.com/appliedzcash/appliedzcash.com">source</a> is on GitHub.
+        If you build on Zcash, go to the <a href="https://signal.group/#CjQKIGlpdEugkIjUIm3WGa_6V2Xhi6zEvJGB9UADaU3zNKGCEhCSrRufVMaAncHsqeeBZj_U">Signal group</a>.
+      </p>
+      <p class="licenses">
+        Text: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE-CC0">CC0 1.0</a>. Code: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE">0BSD</a>. The demos include
+        crates under their own licenses: <a href="../../wasm/notices.html">notices</a>.
+      </p>
+    </footer>
+  </body>
+</html>
