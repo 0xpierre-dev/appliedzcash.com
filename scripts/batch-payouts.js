@@ -73,6 +73,7 @@ try {
         ["Total", `${formatZec(amounts.reduce((sum, a) => sum + toZatoshis(a), 0n))} ZEC`],
         ["ZIP 321 URI", link.uri],
       ];
+      if (!link.qr_svg) rows.push(["QR code", "The URI is too long for a QR code. Copy the URI."]);
       showValues(values, rows);
       qr.innerHTML = link.qr_svg;
       setStatus(status);

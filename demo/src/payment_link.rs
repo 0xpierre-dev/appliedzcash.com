@@ -13,6 +13,7 @@ use zip321::{Payment, TransactionRequest};
 #[wasm_bindgen(getter_with_clone)]
 pub struct PaymentLink {
     pub uri: String,
+    /// The QR code of the URI. It is empty when the URI is too long for a QR code.
     pub qr_svg: String,
     pub memo_length: u32,
 }
@@ -78,7 +79,7 @@ fn build(address: &str, amount: &str, memo: &str, label: &str, message: &str) ->
     let uri = TransactionRequest::new(vec![payment])
         .map_err(|error| format!("The demo cannot make the request: {error}."))?
         .to_uri();
-    let qr_svg = crate::qr_svg(&uri)?;
+    let qr_svg = crate::qr_svg(&uri).unwrap_or_default();
 
     Ok(PaymentLink { uri, qr_svg, memo_length })
 }
@@ -106,7 +107,7 @@ fn build_batch(addresses: &[String], amounts: &[String], memos: &[String]) -> Re
     let uri = TransactionRequest::new(payments)
         .map_err(|error| format!("The demo cannot make the request: {error}."))?
         .to_uri();
-    let qr_svg = crate::qr_svg(&uri)?;
+    let qr_svg = crate::qr_svg(&uri).unwrap_or_default();
 
     Ok(PaymentLink { uri, qr_svg, memo_length })
 }
@@ -168,6 +169,17 @@ mod tests {
             assert!(payment.memo().unwrap().as_slice().starts_with(format!("Payment {}", i + 1).as_bytes()));
         }
         assert!(link.qr_svg.starts_with("<?xml"));
+    }
+
+    #[test]
+    fn long_batch_keeps_the_uri_and_drops_the_qr_code() {
+        let rows = |n: usize| (vec![SHOP.to_string(); n], vec!["1".to_string(); n], vec!["x".to_string(); n]);
+        let (a, b, c) = rows(14);
+        assert!(build_batch(&a, &b, &c).unwrap().qr_svg.starts_with("<?xml"));
+        let (a, b, c) = rows(15);
+        let link = build_batch(&a, &b, &c).unwrap();
+        assert!(link.qr_svg.is_empty());
+        assert_eq!(TransactionRequest::from_uri(&link.uri).unwrap().payments().len(), 15);
     }
 
     #[test]

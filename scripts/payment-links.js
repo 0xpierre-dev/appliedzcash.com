@@ -17,6 +17,7 @@ try {
       const link = demo.payment_link(address.value, amount.value, memo.value, label.value, message.value);
       const rows = [["ZIP 321 URI", link.uri]];
       if (memo.value) rows.push(["Memo length", `${link.memo_length} bytes of 512`]);
+      if (!link.qr_svg) rows.push(["QR code", "The URI is too long for a QR code. Copy the URI."]);
       showValues(values, rows);
       qr.innerHTML = link.qr_svg; // SVG from the demo crate: the QR code of the URI.
       setStatus(status);
