@@ -404,8 +404,9 @@
           cannot complete their receipts. The authors can see the delay.
         </li>
         <li>
-          <strong>Empty leaves.</strong> The writer can put any hash in a record. Thus, the leaf count is the maximum
-          number of real memos.
+          <strong>Empty leaves.</strong> The writer can put any hash in a record.
+          The verifier must use paths with at most ⌈log₂ n⌉ hashes for a record with n leaves.
+          Thus, the maximum number of real memos is two to the power of ⌈log₂ n⌉.
         </li>
         <li>
           <strong>Copies.</strong> The reader drops a leaf that is equal to a leaf of the open period or of a record.
@@ -568,6 +569,9 @@ text       the text, for a memo with a text hash</code></pre>
       <ol>
         <li>The verifier examines the format of the memo.</li>
         <li>The verifier calculates the leaf from the memo.</li>
+        <li>
+          The verifier makes sure that the path has ⌈log₂ n⌉ hashes or fewer. Here n is the leaf count of the record.
+        </li>
         <li>The verifier calculates the root from the leaf and the path.</li>
         <li>
           The verifier gets the record transaction and makes sure that it is valid. It compares the root with the root
@@ -578,7 +582,7 @@ text       the text, for a memo with a text hash</code></pre>
           must be its output 1. Its record number must be smaller by 1.
         </li>
         <li>
-          The verifier does step 5 again for each record, back to record 0 of that chain.
+          The verifier does step 6 again for each record, back to record 0 of that chain.
         </li>
         <li>
           The verifier compares the ID of that record 0 with the ID that the service published. If they are equal, the
@@ -599,8 +603,8 @@ text       the text, for a memo with a text hash</code></pre>
         </li>
       </ol>
       <p>
-        If one step fails, the receipt is invalid. In step 8, the verifier also examines each last correct record
-        as in steps 4 to 6.
+        If one step fails, the receipt is invalid. In step 9, the verifier also examines each last correct record
+        as in steps 5 to 7.
       </p>
 
       <h2 id="demo">Demo: research claims</h2>
