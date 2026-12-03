@@ -62,6 +62,33 @@
         Zcash also has two older shielded pools: Sapling and Orchard. Orchard is the first pool of the Orchard protocol.
       </p>
 
+      <h3 id="orchard-turnstile">The Orchard pool and the turnstile</h3>
+      <p>
+        Before NU6.2, the Orchard circuit had a soundness vulnerability. With it, an attacker could have made value in
+        the Orchard pool. Since NU6.3 (Mainnet block 3,428,143), one corrected circuit is in use for both pools. The
+        Orchard pool also has two more consensus rules (<a href="https://zips.z.cash/zip-2006">ZIP 2006</a>):
+      </p>
+      <ul>
+        <li>Nodes accept no new value in the Orchard pool.</li>
+        <li>
+          In each Orchard-pool action, the output and the spent note must have the same receiver. Thus, a holder cannot
+          send value to a different address in the Orchard pool. This rule includes the other addresses of the same
+          wallet.
+        </li>
+      </ul>
+      <p>
+        Without these rules, people could still pay each other in the Orchard pool. Nodes would then never check value
+        from the vulnerability at the turnstile. Nodes check each move out of the Orchard pool at the turnstile. If the
+        balance of a pool becomes negative with a block, nodes reject the block
+        (<a href="https://zips.z.cash/zip-0209">ZIP 209</a>).
+      </p>
+      <p>
+        A holder can move Orchard notes to the Ironwood pool. A holder can also change the values of their own
+        Orchard notes. The chain value pool balances are public. Thus, the amount of each move to the Ironwood pool is public.
+        The migration practice for wallets is in <a href="https://zips.z.cash/zip-0318">ZIP 318</a> (draft): notes of
+        fixed values, sent over time.
+      </p>
+
       <h2 id="actions">Actions and bundles</h2>
       <p>
         An action contains one spend and one output. A bundle contains the actions of one transaction in one pool.
