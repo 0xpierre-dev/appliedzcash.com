@@ -8,6 +8,8 @@ mod orders;
 mod pairing;
 mod payment_link;
 mod threshold;
+mod txid;
+mod txid_vectors;
 mod verified_address;
 mod viewing_keys;
 mod memo_stones;
@@ -19,6 +21,7 @@ pub use orders::{order, Order};
 pub use pairing::{pair, Bundle};
 pub use payment_link::{batch_payment_link, payment_link, PaymentLink};
 pub use threshold::{threshold, Threshold};
+pub use txid::{tx_digests, txid_sample, TxDigests};
 pub use verified_address::{verified_record, VerifiedRecord};
 pub use viewing_keys::{viewing_keys, ViewingKeys};
 pub use memo_stones::{
