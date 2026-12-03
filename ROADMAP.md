@@ -46,6 +46,7 @@ Zcash has no smart contracts. An app can bind data and rules to shielded notes. 
 /wishlist/                        Wishlist hub: Wallet functions, Protocol changes
 /wishlist/signature-login/        Wishlist page 1: log in with a wallet key
 /wishlist/omr/                    Wishlist page 2: a static address with OMR
+/wishlist/presigned-transactions/ Wishlist page 3: sign now, send later (draft ZIP)
 ```
 
 ## Repo layout
